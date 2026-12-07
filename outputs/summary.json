@@ -1,0 +1,46 @@
+{
+  "grand_total_revenue_pkr": 124817600,
+  "total_ad_spend_pkr": 7034000,
+  "months": 24,
+  "month_range": "2024-01 to 2025-12",
+  "average_month_revenue_pkr": 5200733.33,
+  "peak_month": "2025-04",
+  "peak_month_revenue_pkr": 6837700,
+  "worst_month": "2024-05",
+  "worst_month_revenue_pkr": 3784000,
+  "total_units": 8275,
+  "top_category": "Mobiles",
+  "top_category_revenue_pkr": 47304100,
+  "top_category_share_pct": 37.9,
+  "top_channel": "In-Store",
+  "top_channel_revenue_pkr": 64910900,
+  "top_channel_share_pct": 52.0,
+  "top_city": "Lahore",
+  "top_city_revenue_pkr": 42833600,
+  "top_city_share_pct": 34.32,
+  "top_product": "Smartphones",
+  "top_product_revenue_pkr": 38789600,
+  "category_shares_pct": {
+    "Mobiles": 37.9,
+    "Laptops": 21.99,
+    "TVs": 16.38,
+    "Home Appliances": 13.81,
+    "Accessories": 9.92
+  },
+  "channel_shares_pct": {
+    "In-Store": 52.0,
+    "Online": 33.03,
+    "WhatsApp": 14.97
+  },
+  "city_shares_pct": {
+    "Lahore": 34.32,
+    "Karachi": 26.55,
+    "Islamabad": 16.21,
+    "Rawalpindi": 12.79,
+    "Faisalabad": 10.13
+  },
+  "ad_spend_revenue_correlation_r": 0.8624,
+  "ad_spend_revenue_ols_r_squared": 0.7437,
+  "revenue_2024_pkr": 62988700,
+  "revenue_2025_pkr": 61828900
+}

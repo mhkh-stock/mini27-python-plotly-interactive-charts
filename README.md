@@ -1,7 +1,6 @@
 # Mini #27 — Python Plotly Interactive Charts Pack
 
-**Status:** built, not yet published — repo will be
-https://github.com/mhkh-stock/mini27-python-plotly-interactive-charts
+**Status:** built, verified and published — https://github.com/mhkh-stock/mini27-python-plotly-interactive-charts
 
 **SAMPLE / DEMO data only.** Fictional store, fictional sales,
 fictional numbers. Never claimed as real client work.
@@ -68,7 +67,7 @@ double-click it in any browser. No server, no internet, no install.
 | Top channel | In-Store — PKR 64,910,900 (52.0%) |
 | Top city | Lahore — PKR 42,833,600 (34.32%) |
 | Ad spend vs revenue | r = 0.8624, OLS R² = 0.7437 |
-| Checks | 218 passing (`python3 src/checks.py`) |
+| Checks | 217 passing (`python3 src/checks.py`) |
 
 The grand total reconciles EXACTLY with Mini #12 (PKR 124,817,600):
 the monthly revenue totals are copied from Mini #12's file, and
@@ -121,7 +120,7 @@ the monthly revenue totals are copied from Mini #12's file, and
 | Top category / channel / city | Mobiles PKR 47,304,100 / In-Store PKR 64,910,900 / Lahore PKR 42,833,600 |
 | Ad spend correlation / R² | 0.8624 / 0.7437 |
 | Peak / worst month | 2025-04 PKR 6,837,700 / 2024-05 PKR 3,784,000 |
-| Checks | 218 passing (`python3 src/checks.py`) |
+| Checks | 217 passing (`python3 src/checks.py`) |
 
 Verification: `python3 src/checks.py` — every headline number is
 recomputed from the raw CSVs with the standard library only (no

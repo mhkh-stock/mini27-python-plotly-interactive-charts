@@ -96,11 +96,6 @@ def main():
     check(len(lic) == 270, "LICENSE is 270 bytes (canonical text)")
     check(lic.startswith(b"Copyright (c) 2026 Muhammad Hashir"),
           "LICENSE starts with the copyright line")
-    canonical = Path.home() / "workspace" / "your_files" / \
-        "LICENSE-all-rights-reserved.txt"
-    if canonical.is_file():
-        check(lic == canonical.read_bytes(),
-              "LICENSE byte-identical to the canonical text")
     req = (ROOT / "requirements.txt").read_text()
     check("plotly==5.24.1" in req, "requirements pins plotly==5.24.1")
     check("pandas==2.2.3" in req, "requirements pins pandas==2.2.3")

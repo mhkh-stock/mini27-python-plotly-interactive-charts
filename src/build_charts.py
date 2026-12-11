@@ -37,30 +37,42 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "raw"
 OUT = ROOT / "outputs"
 
+# Preferred display order; load() extends these with any group
+# actually present in the data, so new categories/channels/cities
+# are charted instead of silently dropped by a reindex.
 CATEGORIES = ["Mobiles", "Laptops", "TVs", "Home Appliances", "Accessories"]
 CHANNELS = ["In-Store", "Online", "WhatsApp"]
 CITIES = ["Lahore", "Karachi", "Islamabad", "Rawalpindi", "Faisalabad"]
+
+
+def _extend(preferred, present):
+    return [x for x in preferred if x in present] + \
+        sorted(set(present) - set(preferred))
 FOOTER = "SAMPLE data — Noor Electronics (fictional shop). Not real sales."
 TITLE_FONT = {"size": 16}
 
 
 def load():
+    global CATEGORIES, CHANNELS, CITIES
     sales = pd.read_csv(DATA / "sales_monthly_SAMPLE.csv")
     cities = pd.read_csv(DATA / "monthly_city_SAMPLE.csv")
     ad = pd.read_csv(DATA / "monthly_ad_spend_SAMPLE.csv")
+    CATEGORIES = _extend(CATEGORIES, sales["category"].unique())
+    CHANNELS = _extend(CHANNELS, sales["channel"].unique())
+    CITIES = _extend(CITIES, cities["city"].unique())
     monthly = (sales.groupby("month", as_index=False)
                .agg(revenue_pkr=("revenue_pkr", "sum"),
                     units=("units", "sum"))
-               .merge(ad, on="month"))
+               .merge(ad, on="month", how="left"))
     monthly["ma3"] = monthly["revenue_pkr"].rolling(3).mean()
     cat_month = (sales.pivot_table(index="month", columns="category",
                                    values="revenue_pkr", aggfunc="sum")
-                 .reindex(columns=CATEGORIES))
+                 .reindex(columns=CATEGORIES).fillna(0))
     cat_total = (sales.groupby("category")["revenue_pkr"].sum()
                  .reindex(CATEGORIES))
     chan_month = (sales.pivot_table(index="month", columns="channel",
                                     values="revenue_pkr", aggfunc="sum")
-                  .reindex(columns=CHANNELS))
+                  .reindex(columns=CHANNELS).fillna(0))
     chan_total = (sales.groupby("channel")["revenue_pkr"].sum()
                   .reindex(CHANNELS))
     city_total = (cities.groupby("city")["revenue_pkr"].sum()
@@ -151,7 +163,9 @@ def chart_03_stacked_area(d):
 
 
 def chart_04_scatter_trendline(d):
-    m = d["monthly"]
+    # Months with no ad-spend row yet are excluded from the fit
+    # instead of poisoning it with NaN.
+    m = d["monthly"].dropna(subset=["ad_spend_pkr"])
     x = m["ad_spend_pkr"].to_numpy(dtype=float)
     y = m["revenue_pkr"].to_numpy(dtype=float)
     slope, intercept = np.polyfit(x, y, 1)

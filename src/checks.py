@@ -337,6 +337,9 @@ def main():
             check((td / fname).read_bytes() == (DATA / fname).read_bytes(),
                   f"determinism: {fname} byte-identical on re-run")
 
+    # regression: summary months derived from the sales data
+    check(summary["months"] == len({r["month"] for r in sales}),
+          "summary months == distinct months in sales data")
     # ---- 9. README check-count claim is reproducible -----------------
     # The claim must equal the FINAL count, which is the running
     # total at this point plus this very check (the last one).
